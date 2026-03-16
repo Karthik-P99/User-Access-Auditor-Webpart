@@ -1,0 +1,558 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.staleDataReviewer {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+
+.permissionPanel {
+  margin-top: 12px;
+}
+
+/* Root pickers layout */
+.root {
+  width: 100%;
+  background: var(--cardBackground, #ffffff);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.heroSection {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 120, 212, 0.08), rgba(98, 100, 167, 0.06));
+}
+
+.heroTitle {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.heroSubtitle {
+  display: block;
+  max-width: 760px;
+  line-height: 1.5;
+  color: var(--bodyText);
+}
+
+.scanActionPanel {
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.scanActionHint {
+  color: rgba(50, 49, 48, 0.8);
+  line-height: 1.4;
+}
+
+.scanActionAfterFields {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.scanActionAfterFields .scanActionPanel {
+  min-width: 0;
+  width: 100%;
+}
+
+.pickers {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: stretch;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.pickerItem {
+  flex: 1 1 320px;
+  min-width: 220px;
+}
+
+.pickerCard {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fff;
+}
+
+.pickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.pickerHeaderText {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pickerHeaderActions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pickerMetricText {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: rgba(50, 49, 48, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 56%;
+}
+
+.pickerNote {
+  display: block;
+  margin-top: 0.35rem;
+  color: rgba(50, 49, 48, 0.75);
+}
+
+.pickerError {
+  display: block;
+  margin-top: 0.35rem;
+  color: #a4262c;
+}
+
+.selectionSummary {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--bodyText);
+}
+
+.progressSection {
+  margin-top: 1rem;
+}
+
+.messageSection {
+  margin-top: 0.75rem;
+}
+
+.messageStack {
+  margin-top: 0.75rem;
+}
+
+.resultsSurface {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.fieldSelectionSurface {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.sectionHeader {
+  margin-bottom: 0.85rem;
+}
+
+.sectionTitle {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.sectionSubtitle {
+  display: block;
+  color: rgba(50, 49, 48, 0.75);
+}
+
+.detectedFieldsSection {
+  margin-bottom: 1rem;
+}
+
+.dualListLayout {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.fieldListContainer {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: #fff;
+}
+
+.dualListTitle {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.fieldListBox {
+  min-height: 190px;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fieldListItem {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.03);
+  text-align: left;
+  padding: 0.45rem 0.55rem;
+  cursor: pointer;
+  color: var(--bodyText);
+}
+
+.fieldListItemActive {
+  border-color: rgba(0, 120, 212, 0.4);
+  background: rgba(0, 120, 212, 0.12);
+}
+
+.fieldMoveButtons {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.fieldToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.inlineSectionTitle {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.fieldHint {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: rgba(50, 49, 48, 0.75);
+}
+
+.fieldPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fieldPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 120, 212, 0.2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fieldPillSelected {
+  background: rgba(0, 120, 212, 0.12);
+  color: #005a9e;
+}
+
+.fieldPillUnselected {
+  background: rgba(0, 0, 0, 0.04);
+  color: rgba(50, 49, 48, 0.75);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.fieldPillRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.emptyStateNote {
+  display: block;
+  margin-top: 0.4rem;
+  color: rgba(50, 49, 48, 0.75);
+}
+
+.summaryCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.summaryCard {
+  padding: 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(245, 248, 252, 0.96));
+}
+
+.summaryCardValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.summaryCardLabel {
+  font-size: 0.85rem;
+  color: rgba(50, 49, 48, 0.75);
+  margin-bottom: 0.3rem;
+}
+
+.summaryCardInfo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.summaryInfoIcon {
+  margin-top: 0.15rem;
+  color: rgba(0, 120, 212, 0.9);
+  font-size: 0.85rem;
+}
+
+.summaryInfoText {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: rgba(50, 49, 48, 0.8);
+}
+
+.scanResultsSection {
+  margin-top: 0.75rem;
+}
+
+.paginationBar {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.scanResultsToolbar {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 0.75rem;
+}
+
+.permissionPanel {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  font-size: 0.95rem;
+}
+
+.permissionModalContainer {
+  width: min(900px, 92vw);
+  max-height: 82vh;
+  background: #fff;
+  border-radius: 10px;
+  animation: modalFadeIn 220ms ease-out;
+  overflow: hidden;
+}
+
+.permissionModalHeader {
+  padding: 1rem 1rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+}
+
+.permissionModalFilters {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  align-items: end;
+}
+
+.permissionModalBody {
+  padding: 0 1rem 1rem;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.storageGaugeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0 0.75rem;
+}
+
+.storageGaugeDescription {
+  margin-top: 0.15rem;
+  color: rgba(50, 49, 48, 0.75);
+  text-align: center;
+}
+
+.metadataGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.metadataRow {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  align-items: start;
+}
+
+.metadataRow:last-child {
+  border-bottom: none;
+}
+
+.metadataLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(50, 49, 48, 0.85);
+}
+
+.metadataValue {
+  font-size: 0.82rem;
+  color: rgba(50, 49, 48, 0.95);
+  word-break: break-word;
+}
+
+.permissionModalState {
+  padding: 1rem 0;
+}
+
+.permissionError {
+  color: #a4262c;
+  padding: 0.5rem 0;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+
+  .metadataRow {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  .heroSection {
+    flex-direction: column;
+  }
+
+  .pickers {
+    flex-direction: column;
+  }
+
+  .scanActionPanel {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .scanResultsToolbar {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+
+    // Search spans full width on mobile
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .dualListLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .fieldMoveButtons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .pickerMetricText {
+    max-width: 45%;
+  }
+
+  .fieldToolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .permissionModalFilters {
+    grid-template-columns: 1fr;
+  }
+}

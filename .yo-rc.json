@@ -1,0 +1,22 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "whichFolder": "subdir",
+    "solutionName": "Stale Data Reviewer",
+    "useGulp": false,
+    "componentType": "webpart",
+    "template": "react",
+    "componentName": "Stale Data Reviewer",
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "22.14.0",
+    "sdksVersions": {},
+    "version": "1.22.2",
+    "libraryName": "stale-data-reviewer",
+    "libraryId": "118f64d8-2706-4c32-924a-bf3688d87c3b",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionShortDescription": "Stale Data Reviewer description",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false
+  }
+}

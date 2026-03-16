@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "user-access-auditor-client-side-solution",
+    "id": "118f64d8-2706-4c32-924a-bf3688d87c3b",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.22.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "User Access Auditor"
+      },
+      "longDescription": {
+        "default": "Identify inactive, deleted, or missing users referenced in your SharePoint fields. Keep your site secure and permissions up to date."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "User.Read.All"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "Directory.Read.All"
+      },
+      {
+        "resource": "Microsoft Graph",
+        "scope": "AuditLog.Read.All"
+      }
+    ],
+    "features": [
+      {
+        "title": "User Access Auditor Feature",
+        "description": "Identify inactive, deleted, or missing users referenced in your SharePoint fields. Keep your site secure and permissions up to date.",
+        "id": "e6827205-12cb-4da9-b434-5d15b5db9798",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/user-access-auditor.sppkg"
+  }
+}
